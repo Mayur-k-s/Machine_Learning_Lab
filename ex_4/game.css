@@ -1,0 +1,67 @@
+:root {
+    --card-blue: #2196F3;
+    --card-matched: #4CAF50;
+    --card-face: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    background-color: #f0f2f5;
+}
+
+.game-container {
+    text-align: center;
+    max-width: 600px;
+    margin-top: 50px;
+}
+
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.card {
+    width: 100px;
+    height: 100px;
+    background-color: var(--card-blue); 
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: transparent; 
+    border-radius: 8px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.card.flipped {
+    background-color: var(--card-face);
+    color: black;
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    background-color: var(--card-matched);
+    cursor: default;
+}
+
+
+.game-grid.easy { grid-template-columns: repeat(2, 100px); }
+.game-grid.medium { grid-template-columns: repeat(4, 100px); }
+.game-grid.hard { grid-template-columns: repeat(4, 100px); }
+
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake { animation: shake 0.3s; }
